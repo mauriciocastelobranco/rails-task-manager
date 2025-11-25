@@ -1,0 +1,23 @@
+<h1>Task title: <%= @task.title %></h1>
+<p>Task details: <%= @task.details %></p>
+
+<% if @task.completed == true %>
+    <p>Completed!</p>
+<% else %>
+    <p>Not completed :(</p>
+<% end %>
+
+<p>
+    <%= link_to "Edit", edit_task_path(@task) %>
+</p>
+
+<p>
+    <%= link_to "Destroy",
+        task_path(@task),
+        data: {turbo_method: :delete,
+               turbo_confirm: "Do you want to delete #{@task.title}?"} %>
+</p>
+
+<p>
+    <%= link_to "Go to index", tasks_path %>
+</p>
